@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAL SG BULOH — Dashboard Operasi</title>
+<style>
+  :root {
+    --brand-navy: #0A2463;
+    --brand-blue: #1B4FBF;
+    --brand-red: #D32F2F;
+    --brand-yellow: #F5C518;
+    --brand-light: #E8EEF8;
+    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53;
+    --teal-50: #E1F5EE; --teal-800: #085041;
+    --green-50: #EAF3DE; --green-600: #3B6D11; --green-800: #27500A;
+    --amber-50: #FAEEDA; --amber-600: #854F0B; --amber-800: #633806;
+    --red-50: #FCEBEB; --red-600: #A32D2D; --red-800: #791F1F;
+    --gray-400: #888780; --gray-600: #5F5E5A; --gray-800: #444441;
+    --coral-50: #FAECE7; --coral-800: #712B13;
+  }
+  @keyframes blink-glow {
+    0%,100% { box-shadow: 0 0 6px 2px rgba(213,47,47,0.5), 0 0 14px 4px rgba(245,197,24,0.3); opacity:1; }
+    50% { box-shadow: 0 0 14px 6px rgba(213,47,47,0.85), 0 0 28px 10px rgba(245,197,24,0.5); opacity:0.82; }
+  }
+  @keyframes pulse-dot {
+    0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.25);opacity:0.7;}
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #EEF2FA; color: #1a1a1a; font-size: 14px; min-height: 100vh; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%); color: white; padding: 0; border-bottom: 3px solid var(--brand-red); }
+  .header-top-bar { background: var(--brand-red); padding: 4px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .header-top-bar span { font-size: 10px; letter-spacing: 0.06em; opacity: 0.95; color: white; }
+  .header-body { padding: 12px 16px 14px; display: flex; align-items: center; gap: 12px; }
+  .header-logo { height: 52px; width: auto; flex-shrink: 0; background: white; border-radius: 8px; padding: 4px 8px; }
+  .header-text { flex: 1; }
+  .depot-eyebrow { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; margin-bottom: 1px; }
+  .depot-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  .depot-sub { font-size: 10px; opacity: 0.65; margin-top: 3px; }
+  .dry-run-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--brand-red); color: white;
+    border: 1.5px solid var(--brand-yellow);
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    animation: blink-glow 1.6s ease-in-out infinite;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .dry-run-dot { width: 7px; height: 7px; background: var(--brand-yellow); border-radius: 50%; animation: pulse-dot 1.6s ease-in-out infinite; }
+
+  /* SECTION TITLE */
+  .section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-navy); padding: 14px 16px 6px; display: flex; justify-content: space-between; align-items: center; }
+  .edit-all-btn { background: var(--brand-navy); color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; }
+  .edit-all-btn:active { opacity:0.8; }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; }
+  .card { background: white; border-radius: 10px; padding: 10px 12px; border: 0.5px solid #D8E2F0; border-top: 3px solid var(--brand-blue); }
+  .card-label { font-size: 9px; color: var(--gray-400); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }
+  .card-value { font-size: 22px; font-weight: 800; color: var(--brand-navy); line-height: 1; }
+  .card-sub { font-size: 10px; color: var(--gray-600); margin-top: 4px; line-height: 1.5; }
+  .chip { display: inline-flex; align-items: center; gap: 2px; border-radius: 4px; padding: 1px 5px; font-size: 10px; font-weight: 700; margin-right: 2px; margin-top: 2px; }
+  .chip-bus { background: #E0E9FB; color: var(--brand-navy); }
+  .chip-van { background: var(--teal-50); color: var(--teal-800); }
+  .chip-avail { background: var(--green-50); color: var(--green-800); }
+
+  /* EDITABLE FIELD */
+  .editable-card { background: white; border-radius: 10px; padding: 10px 12px; border: 0.5px solid #D8E2F0; border-top: 3px solid var(--brand-red); }
+  .editable-label { font-size: 9px; color: var(--gray-400); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .edit-btn { background: none; border: none; cursor: pointer; color: var(--brand-blue); font-size: 11px; padding: 0; font-weight: 600; }
+  .editable-value { font-size: 15px; font-weight: 800; color: var(--brand-navy); min-height: 20px; }
+  .editable-input { width: 100%; border: 1.5px solid var(--brand-blue); border-radius: 6px; padding: 4px 6px; font-size: 14px; font-weight: 700; color: var(--brand-navy); outline: none; display: none; }
+
+  /* TWO COL GRID */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; }
+
+  /* ROD & ABS */
+  .info-card { background: white; border-radius: 10px; padding: 10px 12px; border: 0.5px solid #D8E2F0; border-top: 3px solid var(--brand-yellow); }
+  .info-label { font-size: 9px; color: var(--gray-400); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .rod-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rod-chip { border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; }
+  .rod-minor { background: var(--amber-50); color: var(--amber-800); }
+  .rod-rtax { background: var(--coral-50); color: var(--coral-800); }
+  .rod-van { background: var(--red-50); color: var(--red-800); }
+  .abs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .abs-item .val { font-weight: 800; font-size: 14px; color: var(--brand-navy); }
+  .abs-item .lbl { color: var(--gray-400); font-size: 10px; }
+  .abs-input { width: 100%; border: 1.5px solid var(--brand-blue); border-radius: 4px; padding: 2px 4px; font-size: 13px; font-weight: 700; color: var(--brand-navy); outline: none; display: none; text-align: center; }
+
+  /* SHIFT CARD */
+  .shift-row { display: flex; gap: 8px; }
+  .shift-item { flex: 1; text-align: center; }
+  .shift-item .sv { font-size: 16px; font-weight: 800; color: var(--brand-navy); }
+  .shift-item .sl { font-size: 9px; color: var(--gray-400); font-weight: 600; margin-top: 1px; }
+  .shift-input { width: 100%; border: 1.5px solid var(--brand-blue); border-radius: 4px; padding: 2px 4px; font-size: 13px; font-weight: 700; color: var(--brand-navy); outline: none; display: none; text-align: center; }
+
+  /* SEARCH */
+  .search-wrap { padding: 0 16px; }
+  .search-box { position: relative; }
+  .search-box input { width: 100%; padding: 9px 12px 9px 36px; border: 1px solid #C8D4E8; border-radius: 8px; font-size: 13px; background: white; outline: none; color: #1a1a1a; }
+  .search-box input:focus { border-color: var(--brand-blue); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 16px; }
+  .filter-row { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-btn { border: 1px solid #C8D4E8; border-radius: 20px; padding: 5px 12px; font-size: 12px; background: white; color: var(--gray-600); cursor: pointer; white-space: nowrap; font-weight: 600; transition: all 0.15s; }
+  .filter-btn.active { background: var(--brand-navy); color: white; border-color: var(--brand-navy); }
+
+  /* TABLE */
+  .table-wrap { padding: 0 16px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; border: 0.5px solid #D8E2F0; font-size: 12px; min-width: 520px; }
+  thead tr { background: var(--brand-navy); }
+  thead th { color: white; padding: 9px 8px; text-align: left; font-weight: 700; font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+  thead th:first-child { padding-left: 12px; }
+  tbody tr { border-bottom: 0.5px solid #F0F4FB; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #FAFBFF; }
+  tbody tr:hover { background: var(--blue-50); }
+  tbody td { padding: 8px 8px; vertical-align: middle; }
+  tbody td:first-child { padding-left: 12px; color: var(--gray-400); font-size: 11px; }
+  .route-num { font-weight: 800; color: var(--brand-navy); font-size: 12px; }
+  .lrt-station { font-size: 11px; color: var(--gray-600); }
+  .destination { font-size: 11px; color: #1a1a1a; font-weight: 600; }
+  .badge-bus { background: #E0E9FB; color: var(--brand-navy); border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 700; }
+  .badge-drt { background: var(--teal-50); color: var(--teal-800); border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 700; }
+  .los-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 800; }
+  .los-2 { background: var(--green-50); color: var(--green-800); }
+  .los-3 { background: var(--amber-50); color: var(--amber-800); }
+  .los-4 { background: var(--red-50); color: var(--red-800); }
+  .status-ok { color: #3B6D11; font-size: 14px; }
+  .status-warn { color: #854F0B; font-size: 13px; }
+  .status-minus { color: var(--red-600); font-weight: 800; font-size: 11px; }
+  .cover-note { font-size: 9px; color: var(--amber-600); display: block; }
+  .count-bar { text-align: center; padding: 8px; font-size: 11px; color: var(--gray-400); }
+
+  /* FOOTER */
+  .footer { background: var(--brand-navy); color: rgba(255,255,255,0.6); text-align: center; padding: 14px 16px; font-size: 10px; letter-spacing: 0.04em; border-top: 3px solid var(--brand-red); }
+  .footer strong { color: rgba(255,255,255,0.9); }
+  .footer .prepby { color: rgba(255,255,255,0.45); font-size: 9px; margin-top: 4px; }
+
+  /* MODAL EDIT */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(10,36,99,0.45); z-index:100; align-items:center; justify-content:center; padding:16px; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:white; border-radius:14px; padding:20px 18px; width:100%; max-width:360px; border-top:4px solid var(--brand-red); }
+  .modal h3 { font-size:15px; font-weight:700; color:var(--brand-navy); margin-bottom:14px; }
+  .modal-field { margin-bottom:12px; }
+  .modal-field label { display:block; font-size:10px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--gray-400); margin-bottom:4px; }
+  .modal-field input { width:100%; border:1px solid #C8D4E8; border-radius:7px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--brand-navy); outline:none; }
+  .modal-field input:focus { border-color:var(--brand-blue); }
+  .modal-actions { display:flex; gap:8px; margin-top:16px; }
+  .btn-save { flex:1; background:var(--brand-navy); color:white; border:none; border-radius:8px; padding:10px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-cancel { background:none; border:1px solid #C8D4E8; color:var(--gray-600); border-radius:8px; padding:10px 16px; font-size:13px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top-bar">
+    <span>DASHBOARD OPERASI HARIAN</span>
+    <span>RapidKL SAL · LRT3</span>
+  </div>
+  <div class="header-body">
+    <img class="header-logo" src="Logo RapidKL SAL.png" alt="RapidKL SAL Logo">
+    <div class="header-text">
+      <div class="depot-eyebrow">Depot</div>
+      <div class="depot-name">SAL Sg Buloh</div>
+      <div class="depot-sub" id="header-meta-display">📅 <span id="hdr-tarikh">15 Jun 2026</span> &nbsp;|&nbsp; Shift/Direct/Split: <span id="hdr-shift">55/0/0</span></div>
+    </div>
+    <div class="dry-run-badge">
+      <span class="dry-run-dot"></span> DRY RUN
+    </div>
+  </div>
+</div>
+
+<!-- RINGKASAN OPERASI -->
+<div class="section-title">
+  Ringkasan Operasi
+  <button class="edit-all-btn" onclick="openModal('ringkasan')">✏️ Kemaskini</button>
+</div>
+<div class="cards-grid">
+  <div class="card">
+    <div class="card-label">AC / PP / BA</div>
+    <div class="card-value" id="disp-ac">53</div>
+    <div class="card-sub">PP: <span id="disp-pp">55</span> &nbsp;|&nbsp; BA: <span id="disp-ba">74</span></div>
+  </div>
+  <div class="card">
+    <div class="card-label">Kenderaan Operasi</div>
+    <div class="card-value" id="disp-ops">53</div>
+    <div class="card-sub">
+      <span class="chip chip-bus">🚌 Bas <span id="disp-bas-ac">40</span></span>
+      <span class="chip chip-van">🚐 Van <span id="disp-van-ac">13</span></span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">Jumlah Laluan</div>
+    <div class="card-value">33</div>
+    <div class="card-sub">
+      <span class="chip chip-bus">BUS 13</span>
+      <span class="chip chip-van">DRT 20</span>
+    </div>
+  </div>
+</div>
+
+<!-- BAS & VAN BREAKDOWN -->
+<div class="two-col" style="margin-top:8px;">
+  <div class="editable-card">
+    <div class="editable-label">Bas AC/PP/BA</div>
+    <div class="editable-value"><span id="disp-bas-ac2">40</span> / <span id="disp-bas-pp">40</span> / <span id="disp-bas-ba">47</span></div>
+    <div style="margin-top:4px;"><span class="chip chip-avail">BA <span id="disp-bas-ba2">47</span></span></div>
+  </div>
+  <div class="editable-card">
+    <div class="editable-label">Van AC/PP/BA</div>
+    <div class="editable-value"><span id="disp-van-ac2">13</span> / <span id="disp-van-pp">15</span> / <span id="disp-van-ba">34</span></div>
+    <div style="margin-top:4px;"><span class="chip chip-van">BA <span id="disp-van-ba2">34</span></span></div>
+  </div>
+</div>
+
+<!-- SHIFT -->
+<div class="two-col" style="margin-top:8px;">
+  <div class="editable-card" style="border-top-color:var(--brand-navy);">
+    <div class="editable-label">
+      Agihan Shift
+      <button class="edit-btn" onclick="openModal('shift')">✏️</button>
+    </div>
+    <div class="shift-row">
+      <div class="shift-item"><div class="sv" id="disp-shift">55</div><div class="sl">SHIFT</div></div>
+      <div class="shift-item"><div class="sv" id="disp-direct">0</div><div class="sl">DIRECT</div></div>
+      <div class="shift-item"><div class="sv" id="disp-split">0</div><div class="sl">SPLIT</div></div>
+    </div>
+  </div>
+  <div class="editable-card" style="border-top-color:var(--brand-navy);">
+    <div class="editable-label">
+      Spare BC / VC
+    </div>
+    <div class="editable-value" style="font-size:20px;"><span id="disp-spare-bc">10</span> / <span id="disp-spare-vc">12</span></div>
+    <div style="font-size:10px;color:var(--gray-400);margin-top:3px;">BC / VC</div>
+  </div>
+</div>
+
+<!-- HASIL & PENUMPANG -->
+<div class="section-title">Hasil &amp; Penumpang</div>
+<div class="two-col">
+  <div class="editable-card">
+    <div class="editable-label">
+      Hasil (RM)
+      <button class="edit-btn" onclick="toggleEdit('revenue')">✏️</button>
+    </div>
+    <div class="editable-value" id="revenue-display">TBA</div>
+    <input class="editable-input" id="revenue-input" type="text" placeholder="Masukkan jumlah..." onblur="saveEdit('revenue')" onkeydown="if(event.key==='Enter')saveEdit('revenue')">
+  </div>
+  <div class="editable-card">
+    <div class="editable-label">
+      Penumpang
+      <button class="edit-btn" onclick="toggleEdit('ridership')">✏️</button>
+    </div>
+    <div class="editable-value" id="ridership-display">TBA</div>
+    <input class="editable-input" id="ridership-input" type="text" placeholder="Masukkan jumlah..." onblur="saveEdit('ridership')" onkeydown="if(event.key==='Enter')saveEdit('ridership')">
+  </div>
+</div>
+
+<!-- ROD & KETIDAKHADIRAN -->
+<div class="section-title">
+  ROD &amp; Ketidakhadiran
+  <button class="edit-all-btn" onclick="openModal('rod')">✏️ Kemaskini</button>
+</div>
+<div class="two-col">
+  <div class="info-card">
+    <div class="info-label">Status ROD</div>
+    <div class="rod-chips">
+      <span class="rod-chip rod-minor">Minor: <span id="disp-rod-minor">9</span></span>
+      <span class="rod-chip rod-rtax">RTAX: <span id="disp-rod-rtax">2</span></span>
+      <span class="rod-chip rod-van">Van ROD: <span id="disp-rod-van">2</span></span>
+    </div>
+    <div style="font-size:10px;color:var(--gray-400);margin-top:6px;">Major ROD: <span id="disp-rod-major">Tiada</span></div>
+  </div>
+  <div class="info-card">
+    <div class="info-label">Ketidakhadiran</div>
+    <div class="abs-grid">
+      <div class="abs-item"><div class="val" id="disp-abs">1</div><div class="lbl">ABS</div></div>
+      <div class="abs-item"><div class="val" id="disp-mc">0</div><div class="lbl">MC</div></div>
+      <div class="abs-item"><div class="val" id="disp-el">0</div><div class="lbl">EL</div></div>
+      <div class="abs-item"><div class="val" id="disp-kho">0</div><div class="lbl">KHO</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DISEDIAKAN OLEH -->
+<div style="padding:8px 16px 2px;text-align:right;">
+  <span style="font-size:10px;color:var(--gray-400);">Disediakan oleh: <strong style="color:var(--brand-navy);">Mohamad Fadhil Ahmad</strong> &nbsp;(10015661)</span>
+</div>
+
+<!-- SENARAI LALUAN -->
+<div class="section-title" style="margin-top:4px;">Senarai Laluan</div>
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Cari laluan, stesen atau destinasi..." oninput="filterTable()">
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('SEMUA',this)">Semua (33)</button>
+    <button class="filter-btn" onclick="setFilter('BUS',this)">🚌 Bas (13)</button>
+    <button class="filter-btn" onclick="setFilter('DRT',this)">🚐 Van/DRT (20)</button>
+  </div>
+</div>
+<div class="table-wrap" style="margin-top:10px;">
+  <table>
+    <thead>
+      <tr>
+        <th>No</th><th>Laluan</th><th>Stesen LRT</th><th>Destinasi</th>
+        <th>Jenis</th><th>LOS</th><th>Plan</th><th>Aktual</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="count-bar" id="countBar"></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>Hakmilik Terpelihara. <strong>RapidKL SAL</strong> &copy;2026. <strong>MFA10015661</strong></div>
+  <div class="prepby">Sistem Dashboard Operasi Harian · SAL Sg Buloh · LRT3</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const allRoutes = [
+  {no:1,route:"T780",lrt:"BU 11",dest:"LRT Kelana Jaya",type:"BUS",los:2,plan:3,actual:3,cover:false},
+  {no:2,route:"T781",lrt:"SS 7",dest:"Kelana Jaya Centre Point",type:"BUS",los:2,plan:2,actual:2,cover:false},
+  {no:3,route:"T775B",lrt:"Glenmarie 2",dest:"Temasya Glenmarie",type:"DRT",los:2,plan:1,actual:1,cover:true},
+  {no:4,route:"T779",lrt:"Kerjaya",dest:"Subang Hitech",type:"BUS",los:3,plan:3,actual:3,cover:false},
+  {no:5,route:"T761B",lrt:"Stadium Shah Alam",dest:"Seksyen 13",type:"DRT",los:2,plan:1,actual:1,cover:true},
+  {no:6,route:"T762",lrt:"Dato Menteri",dest:"Bukit Bandaraya",type:"BUS",los:2,plan:4,actual:4,cover:false},
+  {no:7,route:"T753",lrt:"Dato Menteri",dest:"Seksyen 8",type:"BUS",los:2,plan:2,actual:2,cover:false},
+  {no:8,route:"T754B",lrt:"Dato Menteri",dest:"KTM Shah Alam",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:9,route:"T763B",lrt:"UITM Shah Alam",dest:"Terminal 17",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:10,route:"T764",lrt:"UITM Shah Alam",dest:"Seksyen 24",type:"BUS",los:3,plan:3,actual:3,cover:false},
+  {no:11,route:"T765",lrt:"UITM Shah Alam",dest:"UITM",type:"BUS",los:4,plan:4,actual:4,cover:false},
+  {no:12,route:"T733B",lrt:"Seksyen 7",dest:"Padang Jawa",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:13,route:"T734B",lrt:"Seksyen 7",dest:"U12 Cahaya Alam",type:"DRT",los:2,plan:2,actual:2,cover:false},
+  {no:14,route:"T732B",lrt:"Bandar Baru Klang",dest:"Taman Berkeley",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:15,route:"T729",lrt:"Pasar Klang",dest:"Bandar Bukit Raja",type:"BUS",los:3,plan:3,actual:3,cover:false},
+  {no:16,route:"T728",lrt:"Pasar Klang",dest:"Setia City Mall",type:"BUS",los:4,plan:4,actual:4,cover:false},
+  {no:17,route:"T727B",lrt:"Jalan Meru",dest:"Batu Belah",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:18,route:"T726B",lrt:"Jalan Meru",dest:"Taman Eng Ann",type:"DRT",los:2,plan:1,actual:1,cover:true},
+  {no:19,route:"T725",lrt:"Pasar Jawa",dest:"Kg Sungai Udang",type:"BUS",los:3,plan:3,actual:3,cover:false},
+  {no:20,route:"T724B",lrt:"Pasar Jawa",dest:"Taman Summit",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:21,route:"T723B",lrt:"Pasar Jawa",dest:"Teluk Gadong",type:"DRT",los:2,plan:3,actual:1,cover:false,variance:-2},
+  {no:22,route:"T722",lrt:"Pasar Jawa",dest:"Kg Sungai Kandis",type:"BUS",los:3,plan:3,actual:3,cover:false},
+  {no:23,route:"T721",lrt:"Taman Selatan",dest:"Pandamaran",type:"BUS",los:2,plan:3,actual:3,cover:false},
+  {no:24,route:"T720B",lrt:"Sri Andalas",dest:"Taman Sri Andalas",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:25,route:"T719",lrt:"Klang Jaya",dest:"Taman Kota Pendamar",type:"BUS",los:3,plan:3,actual:3,cover:false},
+  {no:26,route:"T718B",lrt:"Klang Jaya",dest:"Taman Klang Ria",type:"DRT",los:3,plan:1,actual:1,cover:true},
+  {no:27,route:"T717B",lrt:"Bandar Bukit Tinggi",dest:"Bandar Bukit Tinggi",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:28,route:"T714B",lrt:"Bandar Bukit Tinggi",dest:"Taman Botanik",type:"DRT",los:2,plan:1,actual:1,cover:true},
+  {no:29,route:"T711B",lrt:"Bandar Bukit Tinggi",dest:"Bandar Puteri",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
+  {no:30,route:"T710B",lrt:"Johan Setia",dest:"Taman Pendamar Indah",type:"DRT",los:2,plan:1,actual:1,cover:true},
+  {no:31,route:"T709B",lrt:"Johan Setia",dest:"Tmn Perindustrian Berjaya",type:"DRT",los:3,plan:1,actual:1,cover:true},
+  {no:32,route:"T708B",lrt:"Johan Setia",dest:"Taman Sijangkang Jaya",type:"DRT",los:2,plan:1,actual:1,cover:true},
+  {no:33,route:"T707B",lrt:"Johan Setia",dest:"Bandar Bestari",type:"DRT",los:2,plan:1,actual:1,cover:true},
+];
+let currentFilter='SEMUA';
+function losClass(l){return l===2?'los-2':l===3?'los-3':'los-4';}
+function typeBadge(t){return t==='BUS'?'<span class="badge-bus">BUS</span>':'<span class="badge-drt">DRT</span>';}
+function statusCell(row){
+  if(row.cover)return '<span class="status-warn">⚠️</span><span class="cover-note">cover 1 van</span>';
+  const v=(row.variance||0);
+  if(v===0)return '<span class="status-ok">✅</span>';
+  return '<span class="status-minus">'+v+'</span>';
+}
+function renderTable(data){
+  const tbody=document.getElementById('tableBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="9" class="count-bar">Tiada rekod ditemui</td></tr>';document.getElementById('countBar').textContent='';return;}
+  tbody.innerHTML=data.map(r=>'<tr data-type="'+r.type+'"><td>'+r.no+'</td><td class="route-num">'+r.route+'</td><td class="lrt-station">'+r.lrt+'</td><td class="destination">'+r.dest+'</td><td>'+typeBadge(r.type)+'</td><td><span class="los-dot '+losClass(r.los)+'">'+r.los+'</span></td><td style="font-size:11px;color:var(--gray-400)">'+r.plan+'</td><td style="font-size:11px;font-weight:700">'+r.actual+'</td><td style="white-space:nowrap">'+statusCell(r)+'</td></tr>').join('');
+  document.getElementById('countBar').textContent='Menunjukkan '+data.length+' daripada '+allRoutes.length+' laluan';
+}
+function filterTable(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  let data=allRoutes;
+  if(currentFilter!=='SEMUA')data=data.filter(r=>r.type===currentFilter);
+  if(q)data=data.filter(r=>r.route.toLowerCase().includes(q)||r.lrt.toLowerCase().includes(q)||r.dest.toLowerCase().includes(q));
+  renderTable(data);
+}
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterTable();}
+function toggleEdit(field){
+  const d=document.getElementById(field+'-display'),i=document.getElementById(field+'-input');
+  d.style.display='none';i.style.display='block';i.value=d.textContent==='TBA'?'':d.textContent;i.focus();
+}
+function saveEdit(field){
+  const d=document.getElementById(field+'-display'),i=document.getElementById(field+'-input');
+  d.textContent=i.value.trim()||'TBA';i.style.display='none';d.style.display='block';
+}
+function openModal(type){
+  const overlay=document.getElementById('modalOverlay');
+  const mc=document.getElementById('modalContent');
+  let html='';
+  if(type==='ringkasan'){
+    html='<h3>✏️ Kemaskini Ringkasan Operasi</h3>'+
+    field('Tarikh','m-tarikh',document.getElementById('hdr-tarikh').textContent,'text')+
+    field('AC (Actual)','m-ac',document.getElementById('disp-ac').textContent,'number')+
+    field('PP (Preplan)','m-pp',document.getElementById('disp-pp').textContent,'number')+
+    field('BA (Bus Available)','m-ba',document.getElementById('disp-ba').textContent,'number')+
+    field('Bas AC','m-bas-ac',document.getElementById('disp-bas-ac').textContent,'number')+
+    field('Bas PP','m-bas-pp',document.getElementById('disp-bas-pp').textContent,'number')+
+    field('Bas BA','m-bas-ba',document.getElementById('disp-bas-ba').textContent,'number')+
+    field('Van AC','m-van-ac',document.getElementById('disp-van-ac').textContent,'number')+
+    field('Van PP','m-van-pp',document.getElementById('disp-van-pp').textContent,'number')+
+    field('Van BA','m-van-ba',document.getElementById('disp-van-ba').textContent,'number')+
+    field('Spare BC','m-spare-bc',document.getElementById('disp-spare-bc').textContent,'number')+
+    field('Spare VC','m-spare-vc',document.getElementById('disp-spare-vc').textContent,'number')+
+    actions("saveRingkasan()");
+  } else if(type==='shift'){
+    html='<h3>✏️ Kemaskini Agihan Shift</h3>'+
+    field('Shift','m-shift',document.getElementById('disp-shift').textContent,'number')+
+    field('Direct','m-direct',document.getElementById('disp-direct').textContent,'number')+
+    field('Split','m-split',document.getElementById('disp-split').textContent,'number')+
+    actions("saveShift()");
+  } else if(type==='rod'){
+    html='<h3>✏️ Kemaskini ROD &amp; Ketidakhadiran</h3>'+
+    field('Minor ROD','m-rod-minor',document.getElementById('disp-rod-minor').textContent,'number')+
+    field('RTAX ROD','m-rod-rtax',document.getElementById('disp-rod-rtax').textContent,'number')+
+    field('Van ROD','m-rod-van',document.getElementById('disp-rod-van').textContent,'number')+
+    field('Major ROD','m-rod-major',document.getElementById('disp-rod-major').textContent,'text')+
+    field('ABS','m-abs',document.getElementById('disp-abs').textContent,'number')+
+    field('MC','m-mc',document.getElementById('disp-mc').textContent,'number')+
+    field('EL','m-el',document.getElementById('disp-el').textContent,'number')+
+    field('KHO','m-kho',document.getElementById('disp-kho').textContent,'number')+
+    actions("saveRod()");
+  }
+  mc.innerHTML=html;
+  overlay.classList.add('open');
+}
+function field(label,id,val,type){return '<div class="modal-field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" value="'+val+'"></div>';}
+function actions(saveFn){return '<div class="modal-actions"><button class="btn-save" onclick="'+saveFn+'">Simpan</button><button class="btn-cancel" onclick="closeModal()">Batal</button></div>';}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+function g(id){return document.getElementById(id);}
+function set(id,val){const el=g(id);if(el)el.textContent=val;}
+function saveRingkasan(){
+  const tarikh=g('m-tarikh').value.trim();
+  const ac=g('m-ac').value.trim(),pp=g('m-pp').value.trim(),ba=g('m-ba').value.trim();
+  const bac=g('m-bas-ac').value.trim(),bpp=g('m-bas-pp').value.trim(),bba=g('m-bas-ba').value.trim();
+  const vac=g('m-van-ac').value.trim(),vpp=g('m-van-pp').value.trim(),vba=g('m-van-ba').value.trim();
+  const sbc=g('m-spare-bc').value.trim(),svc=g('m-spare-vc').value.trim();
+  if(tarikh)g('hdr-tarikh').textContent=tarikh;
+  set('disp-ac',ac);set('disp-pp',pp);set('disp-ba',ba);
+  set('disp-ops',ac);
+  set('disp-bas-ac',bac);set('disp-bas-ac2',bac);set('disp-bas-pp',bpp);set('disp-bas-ba',bba);set('disp-bas-ba2',bba);
+  set('disp-van-ac',vac);set('disp-van-ac2',vac);set('disp-van-pp',vpp);set('disp-van-ba',vba);set('disp-van-ba2',vba);
+  set('disp-spare-bc',sbc);set('disp-spare-vc',svc);
+  closeModal();
+}
+function saveShift(){
+  const s=g('m-shift').value.trim(),d=g('m-direct').value.trim(),sp=g('m-split').value.trim();
+  set('disp-shift',s);set('disp-direct',d);set('disp-split',sp);
+  g('hdr-shift').textContent=s+'/'+d+'/'+sp;
+  closeModal();
+}
+function saveRod(){
+  set('disp-rod-minor',g('m-rod-minor').value.trim());
+  set('disp-rod-rtax',g('m-rod-rtax').value.trim());
+  set('disp-rod-van',g('m-rod-van').value.trim());
+  set('disp-rod-major',g('m-rod-major').value.trim()||'Tiada');
+  set('disp-abs',g('m-abs').value.trim());
+  set('disp-mc',g('m-mc').value.trim());
+  set('disp-el',g('m-el').value.trim());
+  set('disp-kho',g('m-kho').value.trim());
+  closeModal();
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+renderTable(allRoutes);
+</script>
+</body>
+</html>
