@@ -184,10 +184,82 @@
   .los-split .n{font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
   .los-split .k{font-size:11px;color:var(--ink-soft);font-weight:600;margin-top:2px;}
 
+  /* ============ UPDATE NOTE BANNER ============ */
+  .update-note{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:var(--blue-tint);
+    border:1px solid #D3E0F3;
+    color:var(--blue-dark);
+    font-size:12.5px;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:10px;
+    margin-bottom:24px;
+    width:fit-content;
+  }
+  .update-note svg{width:15px;height:15px;flex-shrink:0;}
+  .update-note strong{font-weight:700;}
+
+  /* ============ PREPLAN COMPARISON (WD vs WE by vehicle type) ============ */
+  .compare-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:34px;
+  }
+  .compare-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+  }
+  .ct-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .ct-diff{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-size:11.5px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#F1F3F6;
+    color:var(--ink-soft);
+  }
+  .ct-diff svg{width:11px;height:11px;}
+  .bar-row{
+    display:grid;
+    grid-template-columns:64px 1fr 34px;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-label{font-size:12px;font-weight:600;color:var(--ink-soft);}
+  .bar-track{
+    height:10px;
+    background:#F1F3F6;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .bar-fill{height:100%;border-radius:999px;}
+  .bar-fill.wd.bus, .bar-fill.we.bus{background:var(--red);}
+  .bar-fill.we.bus{opacity:.55;}
+  .bar-fill.wd.rod, .bar-fill.we.rod{background:var(--blue);}
+  .bar-fill.we.rod{opacity:.55;}
+  .bar-value{font-size:13px;font-weight:700;font-family:'Space Grotesk',sans-serif;text-align:right;}
+
   /* Fleet strip */
   .fleet-strip{
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:1fr 1fr 1fr;
     gap:14px;
     margin-top:14px;
     margin-bottom:34px;
@@ -210,8 +282,23 @@
   .fleet-icon svg{width:24px;height:24px;}
   .fleet-card.bas .fleet-icon{background:var(--red-tint);}
   .fleet-card.van .fleet-icon{background:var(--blue-tint);}
+  .fleet-card.drv .fleet-icon{background:#F1F3F6;}
   .fleet-card .fnum{font-size:26px;font-weight:700;font-family:'Space Grotesk',sans-serif;line-height:1;}
   .fleet-card .flbl{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:4px;}
+  .fleet-card .fbody{flex:1;min-width:0;}
+  .drv-split{
+    display:flex;
+    gap:12px;
+    margin-top:8px;
+  }
+  .drv-split span{
+    font-size:11px;
+    font-weight:700;
+    color:var(--ink-soft);
+    background:#F1F3F6;
+    padding:3px 9px;
+    border-radius:999px;
+  }
   .fleet-foot{
     grid-column:1 / -1;
     font-size:11.5px;
@@ -366,6 +453,8 @@
   @media (max-width:920px){
     .dash-grid{grid-template-columns:1fr 1fr;}
     .hero-card{grid-column:1 / -1;}
+    .fleet-strip{grid-template-columns:1fr 1fr;}
+    .fleet-foot{grid-column:1 / -1;}
   }
 
   @media (max-width:640px){
@@ -377,8 +466,10 @@
     .depot-chip{font-size:10.5px;padding:6px 10px;}
     .dash-grid{grid-template-columns:1fr 1fr;gap:10px;}
     .hero-card .num{font-size:42px;}
+    .compare-grid{grid-template-columns:1fr;}
     .fleet-strip{grid-template-columns:1fr;}
     .controls{top:68px;}
+    .update-note{width:100%;}
   }
 
   /* Card-style table for small screens: every column stays visible, just restacked */
@@ -434,6 +525,11 @@
 
 <main>
 
+  <div class="update-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+    Data updated as of <strong>1 September 2026</strong>
+  </div>
+
   <div class="section-head">
     <h2>Dashboard</h2>
     <span class="sub">Live overview of depot route and LOS records</span>
@@ -479,12 +575,64 @@
     </div>
   </div>
 
+  <div class="section-head">
+    <h2>Preplan: Weekday vs Weekend</h2>
+    <span class="sub">LOS comparison by vehicle type</span>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="ct-head">
+        <span class="type-pill bus">Bus (Looping)</span>
+        <span class="ct-diff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+          10 fewer on Weekends
+        </span>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Weekday</div>
+        <div class="bar-track"><div class="bar-fill wd bus" style="width:90.9%"></div></div>
+        <div class="bar-value">40</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Weekend</div>
+        <div class="bar-track"><div class="bar-fill we bus" style="width:68.2%"></div></div>
+        <div class="bar-value">30</div>
+      </div>
+    </div>
+
+    <div class="compare-card">
+      <div class="ct-head">
+        <span class="type-pill rod">Rapid On-Demand</span>
+        <span class="ct-diff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+          4 fewer on Weekends
+        </span>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Weekday</div>
+        <div class="bar-track"><div class="bar-fill wd rod" style="width:100%"></div></div>
+        <div class="bar-value">44</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Weekend</div>
+        <div class="bar-track"><div class="bar-fill we rod" style="width:90.9%"></div></div>
+        <div class="bar-value">40</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Fleet &amp; Workforce</h2>
+    <span class="sub">Total depot holding — vehicles and drivers</span>
+  </div>
+
   <div class="fleet-strip">
     <div class="fleet-card bas">
       <div class="fleet-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="#B8151A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 12h18"></path><circle cx="7.5" cy="18" r="1.6"></circle><circle cx="16.5" cy="18" r="1.6"></circle></svg>
       </div>
-      <div>
+      <div class="fbody">
         <div class="fnum">47</div>
         <div class="flbl">Buses — Total Depot Holding</div>
       </div>
@@ -493,12 +641,25 @@
       <div class="fleet-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="#163B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11l4 4v5h-3"></path><path d="M3 8v9h3"></path><path d="M14 8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v2"></path><circle cx="7.5" cy="17.5" r="1.6"></circle><circle cx="16.5" cy="17.5" r="1.6"></circle></svg>
       </div>
-      <div>
+      <div class="fbody">
         <div class="fnum">59</div>
         <div class="flbl">Vans — Total Depot Holding</div>
       </div>
     </div>
-    <div class="fleet-foot">Total depot fleet holding (not broken down by individual route).</div>
+    <div class="fleet-card drv">
+      <div class="fleet-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4A525E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </div>
+      <div class="fbody">
+        <div class="fnum">227</div>
+        <div class="flbl">Drivers — Total Depot Workforce</div>
+        <div class="drv-split">
+          <span>209 Male</span>
+          <span>18 Female</span>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-foot">Total depot fleet holding and driver workforce (not broken down by individual route).</div>
   </div>
 
   <div class="section-head">
@@ -545,7 +706,7 @@
 </main>
 
 <footer>
-  Route List &amp; LOS Data — SAL Sungai Buloh Depot · Total Fleet Holding: 47 Buses &amp; 59 Vans
+  Route List &amp; LOS Data — SAL Sungai Buloh Depot · Fleet: 47 Buses &amp; 59 Vans · Drivers: 227 (209 Male, 18 Female) · Updated as of 1 September 2026
 </footer>
 
 <script>
