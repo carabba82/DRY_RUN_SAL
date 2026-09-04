@@ -1,478 +1,625 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAL SG BULOH — Dashboard Operasi</title>
+<title>SAL Sungai Buloh — Route List &amp; LOS Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --brand-navy: #0A2463;
-    --brand-blue: #1B4FBF;
-    --brand-red: #D32F2F;
-    --brand-yellow: #F5C518;
-    --brand-light: #E8EEF8;
-    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53;
-    --teal-50: #E1F5EE; --teal-800: #085041;
-    --green-50: #EAF3DE; --green-600: #3B6D11; --green-800: #27500A;
-    --amber-50: #FAEEDA; --amber-600: #854F0B; --amber-800: #633806;
-    --red-50: #FCEBEB; --red-600: #A32D2D; --red-800: #791F1F;
-    --gray-400: #888780; --gray-600: #5F5E5A; --gray-800: #444441;
-    --coral-50: #FAECE7; --coral-800: #712B13;
+  :root{
+    --red:#E31E24;
+    --red-dark:#B8151A;
+    --red-tint:#FDEBEC;
+    --blue:#1F4E96;
+    --blue-dark:#163B73;
+    --blue-tint:#EAF0FA;
+    --ink:#171B21;
+    --ink-soft:#4A525E;
+    --paper:#F4F5F7;
+    --surface:#FFFFFF;
+    --border:#E3E6EB;
+    --border-strong:#CBD1D9;
+    --radius-s:8px;
+    --radius-m:14px;
+    --shadow: 0 1px 2px rgba(23,27,33,.04), 0 6px 20px rgba(23,27,33,.05);
   }
-  @keyframes blink-glow {
-    0%,100% { box-shadow: 0 0 6px 2px rgba(213,47,47,0.5), 0 0 14px 4px rgba(245,197,24,0.3); opacity:1; }
-    50% { box-shadow: 0 0 14px 6px rgba(213,47,47,0.85), 0 0 28px 10px rgba(245,197,24,0.5); opacity:0.82; }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
-  @keyframes pulse-dot {
-    0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.25);opacity:0.7;}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+
+  a{color:inherit;}
+
+  /* ============ HEADER ============ */
+  header.site{
+    background:linear-gradient(120deg,var(--blue-dark) 0%,var(--blue) 62%,var(--red-dark) 145%);
+    color:#fff;
+    padding:22px clamp(16px,4vw,48px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    position:sticky;
+    top:0;
+    z-index:40;
+    box-shadow:0 4px 18px rgba(10,20,40,.18);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #EEF2FA; color: #1a1a1a; font-size: 14px; min-height: 100vh; }
-
-  /* HEADER */
-  .header { background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%); color: white; padding: 0; border-bottom: 3px solid var(--brand-red); }
-  .header-top-bar { background: var(--brand-red); padding: 4px 16px; display: flex; justify-content: space-between; align-items: center; }
-  .header-top-bar span { font-size: 10px; letter-spacing: 0.06em; opacity: 0.95; color: white; }
-  .header-body { padding: 12px 16px 14px; display: flex; align-items: center; gap: 12px; }
-  .header-logo { height: 52px; width: auto; flex-shrink: 0; background: white; border-radius: 8px; padding: 4px 8px; }
-  .header-text { flex: 1; }
-  .depot-eyebrow { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; margin-bottom: 1px; }
-  .depot-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
-  .depot-sub { font-size: 10px; opacity: 0.65; margin-top: 3px; }
-  .dry-run-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: var(--brand-red); color: white;
-    border: 1.5px solid var(--brand-yellow);
-    border-radius: 20px; padding: 5px 12px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-    animation: blink-glow 1.6s ease-in-out infinite;
-    white-space: nowrap; flex-shrink: 0;
+  .brand{display:flex;align-items:center;gap:16px;min-width:0;}
+  .brand img{height:34px;width:auto;display:block;flex-shrink:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15));background:#fff;padding:6px 10px;border-radius:8px;}
+  .brand-text{min-width:0;}
+  .brand-text h1{
+    font-size:16px;
+    line-height:1.25;
+    margin:0;
+    font-weight:600;
+    letter-spacing:.2px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
-  .dry-run-dot { width: 7px; height: 7px; background: var(--brand-yellow); border-radius: 50%; animation: pulse-dot 1.6s ease-in-out infinite; }
+  .brand-text p{
+    margin:2px 0 0;
+    font-size:12.5px;
+    color:rgba(255,255,255,.78);
+    font-weight:500;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .depot-chip{
+    font-size:12px;
+    font-weight:600;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);
+    padding:7px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
 
-  /* SECTION TITLE */
-  .section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-navy); padding: 14px 16px 6px; display: flex; justify-content: space-between; align-items: center; }
-  .edit-all-btn { background: var(--brand-navy); color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; }
-  .edit-all-btn:active { opacity:0.8; }
+  main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,48px) 60px;}
 
-  /* CARDS */
-  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; }
-  .card { background: white; border-radius: 10px; padding: 10px 12px; border: 0.5px solid #D8E2F0; border-top: 3px solid var(--brand-blue); }
-  .card-label { font-size: 9px; color: var(--gray-400); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }
-  .card-value { font-size: 22px; font-weight: 800; color: var(--brand-navy); line-height: 1; }
-  .card-sub { font-size: 10px; color: var(--gray-600); margin-top: 4px; line-height: 1.5; }
-  .chip { display: inline-flex; align-items: center; gap: 2px; border-radius: 4px; padding: 1px 5px; font-size: 10px; font-weight: 700; margin-right: 2px; margin-top: 2px; }
-  .chip-bus { background: #E0E9FB; color: var(--brand-navy); }
-  .chip-van { background: var(--teal-50); color: var(--teal-800); }
-  .chip-avail { background: var(--green-50); color: var(--green-800); }
+  /* ============ SECTION LABEL ============ */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin:0 0 16px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .section-head h2{
+    font-size:19px;
+    margin:0;
+    font-weight:600;
+  }
+  .section-head span.sub{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
 
-  /* EDITABLE FIELD */
-  .editable-card { background: white; border-radius: 10px; padding: 10px 12px; border: 0.5px solid #D8E2F0; border-top: 3px solid var(--brand-red); }
-  .editable-label { font-size: 9px; color: var(--gray-400); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
-  .edit-btn { background: none; border: none; cursor: pointer; color: var(--brand-blue); font-size: 11px; padding: 0; font-weight: 600; }
-  .editable-value { font-size: 15px; font-weight: 800; color: var(--brand-navy); min-height: 20px; }
-  .editable-input { width: 100%; border: 1.5px solid var(--brand-blue); border-radius: 6px; padding: 4px 6px; font-size: 14px; font-weight: 700; color: var(--brand-navy); outline: none; display: none; }
+  /* ============ DASHBOARD ============ */
+  .dash-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 1fr 1fr 1fr;
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .hero-card{
+    background:linear-gradient(155deg,var(--red) 0%,var(--red-dark) 100%);
+    color:#fff;
+    border-radius:var(--radius-m);
+    padding:24px 24px 22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:var(--shadow);
+  }
+  .hero-card .num{
+    font-size:52px;
+    font-weight:700;
+    line-height:1;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .hero-card .lbl{
+    margin-top:10px;
+    font-size:13.5px;
+    font-weight:600;
+    color:rgba(255,255,255,.92);
+  }
+  .hero-card .note{
+    margin-top:14px;
+    font-size:12px;
+    color:rgba(255,255,255,.78);
+    border-top:1px solid rgba(255,255,255,.25);
+    padding-top:10px;
+  }
 
-  /* TWO COL GRID */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; }
+  .stat-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:18px 18px 16px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .stat-card .num{
+    font-size:32px;
+    font-weight:700;
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--ink);
+  }
+  .stat-card .lbl{
+    margin-top:6px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+  .stat-card .tag{
+    display:inline-block;
+    margin-top:10px;
+    font-size:11px;
+    font-weight:700;
+    padding:3px 9px;
+    border-radius:999px;
+    width:fit-content;
+  }
+  .tag-bus{background:var(--red-tint);color:var(--red-dark);}
+  .tag-rod{background:var(--blue-tint);color:var(--blue-dark);}
+  .tag-los{background:#F1F3F6;color:var(--ink-soft);}
 
-  /* ROD & ABS */
-  .info-card { background: white; border-radius: 10px; padding: 10px 12px; border: 0.5px solid #D8E2F0; border-top: 3px solid var(--brand-yellow); }
-  .info-label { font-size: 9px; color: var(--gray-400); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-  .rod-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .rod-chip { border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; }
-  .rod-minor { background: var(--amber-50); color: var(--amber-800); }
-  .rod-rtax { background: var(--coral-50); color: var(--coral-800); }
-  .rod-van { background: var(--red-50); color: var(--red-800); }
-  .abs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .abs-item .val { font-weight: 800; font-size: 14px; color: var(--brand-navy); }
-  .abs-item .lbl { color: var(--gray-400); font-size: 10px; }
-  .abs-input { width: 100%; border: 1.5px solid var(--brand-blue); border-radius: 4px; padding: 2px 4px; font-size: 13px; font-weight: 700; color: var(--brand-navy); outline: none; display: none; text-align: center; }
+  .los-split{display:flex;gap:14px;margin-top:8px;}
+  .los-split div{flex:1;}
+  .los-split .n{font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+  .los-split .k{font-size:11px;color:var(--ink-soft);font-weight:600;margin-top:2px;}
 
-  /* SHIFT CARD */
-  .shift-row { display: flex; gap: 8px; }
-  .shift-item { flex: 1; text-align: center; }
-  .shift-item .sv { font-size: 16px; font-weight: 800; color: var(--brand-navy); }
-  .shift-item .sl { font-size: 9px; color: var(--gray-400); font-weight: 600; margin-top: 1px; }
-  .shift-input { width: 100%; border: 1.5px solid var(--brand-blue); border-radius: 4px; padding: 2px 4px; font-size: 13px; font-weight: 700; color: var(--brand-navy); outline: none; display: none; text-align: center; }
+  /* Fleet strip */
+  .fleet-strip{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:14px;
+    margin-bottom:34px;
+  }
+  .fleet-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:var(--shadow);
+  }
+  .fleet-icon{
+    width:46px;height:46px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .fleet-icon svg{width:24px;height:24px;}
+  .fleet-card.bas .fleet-icon{background:var(--red-tint);}
+  .fleet-card.van .fleet-icon{background:var(--blue-tint);}
+  .fleet-card .fnum{font-size:26px;font-weight:700;font-family:'Space Grotesk',sans-serif;line-height:1;}
+  .fleet-card .flbl{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:4px;}
+  .fleet-foot{
+    grid-column:1 / -1;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-top:-4px;
+  }
 
-  /* SEARCH */
-  .search-wrap { padding: 0 16px; }
-  .search-box { position: relative; }
-  .search-box input { width: 100%; padding: 9px 12px 9px 36px; border: 1px solid #C8D4E8; border-radius: 8px; font-size: 13px; background: white; outline: none; color: #1a1a1a; }
-  .search-box input:focus { border-color: var(--brand-blue); }
-  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 16px; }
-  .filter-row { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; padding-bottom: 2px; }
-  .filter-row::-webkit-scrollbar { display: none; }
-  .filter-btn { border: 1px solid #C8D4E8; border-radius: 20px; padding: 5px 12px; font-size: 12px; background: white; color: var(--gray-600); cursor: pointer; white-space: nowrap; font-weight: 600; transition: all 0.15s; }
-  .filter-btn.active { background: var(--brand-navy); color: white; border-color: var(--brand-navy); }
+  /* ============ CONTROLS ============ */
+  .controls{
+    position:sticky;
+    top:78px;
+    z-index:30;
+    background:var(--paper);
+    padding:10px 0 14px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .search-wrap{
+    flex:1 1 260px;
+    position:relative;
+  }
+  .search-wrap svg{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;color:var(--ink-soft);
+  }
+  .search-wrap input{
+    width:100%;
+    padding:11px 14px 11px 38px;
+    border-radius:10px;
+    border:1px solid var(--border-strong);
+    background:var(--surface);
+    font-size:14px;
+    font-family:inherit;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search-wrap input:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px var(--blue-tint);
+  }
+  .filter-group{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip-btn{
+    padding:10px 15px;
+    border-radius:10px;
+    border:1px solid var(--border-strong);
+    background:var(--surface);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s;
+    white-space:nowrap;
+  }
+  .chip-btn:hover{border-color:var(--border-strong);background:#F8F9FA;}
+  .chip-btn.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+  .chip-btn.active.bus{background:var(--red);border-color:var(--red);}
+  .chip-btn.active.rod{background:var(--blue);border-color:var(--blue);}
 
-  /* TABLE */
-  .table-wrap { padding: 0 16px 16px; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; border: 0.5px solid #D8E2F0; font-size: 12px; min-width: 520px; }
-  thead tr { background: var(--brand-navy); }
-  thead th { color: white; padding: 9px 8px; text-align: left; font-weight: 700; font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
-  thead th:first-child { padding-left: 12px; }
-  tbody tr { border-bottom: 0.5px solid #F0F4FB; }
-  tbody tr:last-child { border-bottom: none; }
-  tbody tr:nth-child(even) { background: #FAFBFF; }
-  tbody tr:hover { background: var(--blue-50); }
-  tbody td { padding: 8px 8px; vertical-align: middle; }
-  tbody td:first-child { padding-left: 12px; color: var(--gray-400); font-size: 11px; }
-  .route-num { font-weight: 800; color: var(--brand-navy); font-size: 12px; }
-  .lrt-station { font-size: 11px; color: var(--gray-600); }
-  .destination { font-size: 11px; color: #1a1a1a; font-weight: 600; }
-  .badge-bus { background: #E0E9FB; color: var(--brand-navy); border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 700; }
-  .badge-drt { background: var(--teal-50); color: var(--teal-800); border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 700; }
-  .los-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 800; }
-  .los-2 { background: var(--green-50); color: var(--green-800); }
-  .los-3 { background: var(--amber-50); color: var(--amber-800); }
-  .los-4 { background: var(--red-50); color: var(--red-800); }
-  .status-ok { color: #3B6D11; font-size: 14px; }
-  .status-warn { color: #854F0B; font-size: 13px; }
-  .status-minus { color: var(--red-600); font-weight: 800; font-size: 11px; }
-  .cover-note { font-size: 9px; color: var(--amber-600); display: block; }
-  .count-bar { text-align: center; padding: 8px; font-size: 11px; color: var(--gray-400); }
+  .result-count{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:2px 2px 12px;
+    font-weight:500;
+  }
+  .result-count b{color:var(--ink);}
 
-  /* FOOTER */
-  .footer { background: var(--brand-navy); color: rgba(255,255,255,0.6); text-align: center; padding: 14px 16px; font-size: 10px; letter-spacing: 0.04em; border-top: 3px solid var(--brand-red); }
-  .footer strong { color: rgba(255,255,255,0.9); }
-  .footer .prepby { color: rgba(255,255,255,0.45); font-size: 9px; margin-top: 4px; }
+  /* ============ TABLE (desktop) ============ */
+  .table-wrap{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead th{
+    text-align:left;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    background:#FAFBFC;
+    padding:13px 16px;
+    border-bottom:1px solid var(--border);
+    letter-spacing:.2px;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:13px 16px;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+    color:var(--ink);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#FAFBFD;}
 
-  /* MODAL EDIT */
-  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(10,36,99,0.45); z-index:100; align-items:center; justify-content:center; padding:16px; }
-  .modal-overlay.open { display:flex; }
-  .modal { background:white; border-radius:14px; padding:20px 18px; width:100%; max-width:360px; border-top:4px solid var(--brand-red); }
-  .modal h3 { font-size:15px; font-weight:700; color:var(--brand-navy); margin-bottom:14px; }
-  .modal-field { margin-bottom:12px; }
-  .modal-field label { display:block; font-size:10px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--gray-400); margin-bottom:4px; }
-  .modal-field input { width:100%; border:1px solid #C8D4E8; border-radius:7px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--brand-navy); outline:none; }
-  .modal-field input:focus { border-color:var(--brand-blue); }
-  .modal-actions { display:flex; gap:8px; margin-top:16px; }
-  .btn-save { flex:1; background:var(--brand-navy); color:white; border:none; border-radius:8px; padding:10px; font-size:13px; font-weight:700; cursor:pointer; }
-  .btn-cancel { background:none; border:1px solid #C8D4E8; color:var(--gray-600); border-radius:8px; padding:10px 16px; font-size:13px; cursor:pointer; }
+  .route-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:64px;
+    padding:5px 10px;
+    border-radius:7px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.3px;
+  }
+  .route-badge.bus{background:var(--red);color:#fff;}
+  .route-badge.rod{background:var(--blue);color:#fff;}
+
+  .type-pill{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .type-pill.bus{background:var(--red-tint);color:var(--red-dark);}
+  .type-pill.rod{background:var(--blue-tint);color:var(--blue-dark);}
+
+  .los-cell{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;text-align:center;}
+  th.num-col, td.num-col{text-align:center;}
+  th.no-col, td.no-col{width:52px;color:var(--ink-soft);font-weight:600;}
+
+  .empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+  }
+  .empty-state svg{width:40px;height:40px;margin-bottom:12px;color:var(--border-strong);}
+  .empty-state p{margin:4px 0 0;font-size:13.5px;}
+
+  footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 clamp(16px,4vw,48px) 40px;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:920px){
+    .dash-grid{grid-template-columns:1fr 1fr;}
+    .hero-card{grid-column:1 / -1;}
+  }
+
+  @media (max-width:640px){
+    header.site{padding:14px 16px;}
+    .brand{gap:10px;}
+    .brand img{height:24px;padding:5px 8px;}
+    .brand-text h1{font-size:13.5px;}
+    .brand-text p{font-size:11px;}
+    .depot-chip{font-size:10.5px;padding:6px 10px;}
+    .dash-grid{grid-template-columns:1fr 1fr;gap:10px;}
+    .hero-card .num{font-size:42px;}
+    .fleet-strip{grid-template-columns:1fr;}
+    .controls{top:68px;}
+  }
+
+  /* Card-style table for small screens: every column stays visible, just restacked */
+  @media (max-width:760px){
+    .table-wrap{background:transparent;border:none;box-shadow:none;overflow:visible;}
+    table, thead, tbody, tr, td{display:block;width:100%;}
+    thead{display:none;}
+    tbody tr{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius-m);
+      box-shadow:var(--shadow);
+      padding:6px 16px;
+      margin-bottom:12px;
+    }
+    tbody tr:hover{background:var(--surface);}
+    tbody td{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:11px 0;
+      border-bottom:1px solid var(--border);
+      text-align:right;
+    }
+    tbody td:last-child{border-bottom:none;}
+    tbody td::before{
+      content:attr(data-label);
+      font-size:11px;
+      font-weight:700;
+      color:var(--ink-soft);
+      text-align:left;
+      flex-shrink:0;
+    }
+    td.no-col{display:none;}
+    .los-cell{text-align:right;}
+    .route-badge{min-width:0;}
+  }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <div class="header-top-bar">
-    <span>DASHBOARD OPERASI HARIAN</span>
-    <span>RapidKL SAL · LRT3</span>
-  </div>
-  <div class="header-body">
-    <img class="header-logo" src="Logo RapidKL SAL.png" alt="RapidKL SAL Logo">
-    <div class="header-text">
-      <div class="depot-eyebrow">Depot</div>
-      <div class="depot-name">SAL Sg Buloh</div>
-      <div class="depot-sub" id="header-meta-display">📅 <span id="hdr-tarikh">15 Jun 2026</span> &nbsp;|&nbsp; Shift/Direct/Split: <span id="hdr-shift">55/0/0</span></div>
-    </div>
-    <div class="dry-run-badge">
-      <span class="dry-run-dot"></span> DRY RUN
+<header class="site">
+  <div class="brand">
+    <img src="data:image/png;base64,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" alt="RapidKL">
+    <div class="brand-text">
+      <h1>Route List &amp; LOS Dashboard</h1>
+      <p>Depot Bus Route Monitoring System</p>
     </div>
   </div>
-</div>
+  <div class="depot-chip">SAL Sungai Buloh Depot</div>
+</header>
 
-<!-- RINGKASAN OPERASI -->
-<div class="section-title">
-  Ringkasan Operasi
-  <button class="edit-all-btn" onclick="openModal('ringkasan')">✏️ Kemaskini</button>
-</div>
-<div class="cards-grid">
-  <div class="card">
-    <div class="card-label">AC / PP / BA</div>
-    <div class="card-value" id="disp-ac">53</div>
-    <div class="card-sub">PP: <span id="disp-pp">55</span> &nbsp;|&nbsp; BA: <span id="disp-ba">74</span></div>
-  </div>
-  <div class="card">
-    <div class="card-label">Kenderaan Operasi</div>
-    <div class="card-value" id="disp-ops">53</div>
-    <div class="card-sub">
-      <span class="chip chip-bus">🚌 Bas <span id="disp-bas-ac">40</span></span>
-      <span class="chip chip-van">🚐 Van <span id="disp-van-ac">13</span></span>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-label">Jumlah Laluan</div>
-    <div class="card-value">33</div>
-    <div class="card-sub">
-      <span class="chip chip-bus">BUS 13</span>
-      <span class="chip chip-van">DRT 20</span>
-    </div>
-  </div>
-</div>
+<main>
 
-<!-- BAS & VAN BREAKDOWN -->
-<div class="two-col" style="margin-top:8px;">
-  <div class="editable-card">
-    <div class="editable-label">Bas AC/PP/BA</div>
-    <div class="editable-value"><span id="disp-bas-ac2">40</span> / <span id="disp-bas-pp">40</span> / <span id="disp-bas-ba">47</span></div>
-    <div style="margin-top:4px;"><span class="chip chip-avail">BA <span id="disp-bas-ba2">47</span></span></div>
+  <div class="section-head">
+    <h2>Dashboard</h2>
+    <span class="sub">Live overview of depot route and LOS records</span>
   </div>
-  <div class="editable-card">
-    <div class="editable-label">Van AC/PP/BA</div>
-    <div class="editable-value"><span id="disp-van-ac2">13</span> / <span id="disp-van-pp">15</span> / <span id="disp-van-ba">34</span></div>
-    <div style="margin-top:4px;"><span class="chip chip-van">BA <span id="disp-van-ba2">34</span></span></div>
-  </div>
-</div>
 
-<!-- SHIFT -->
-<div class="two-col" style="margin-top:8px;">
-  <div class="editable-card" style="border-top-color:var(--brand-navy);">
-    <div class="editable-label">
-      Agihan Shift
-      <button class="edit-btn" onclick="openModal('shift')">✏️</button>
+  <div class="dash-grid">
+    <div class="hero-card">
+      <div>
+        <div class="num" id="statTotalRoutes">33</div>
+        <div class="lbl">Total Routes</div>
+      </div>
+      <div class="note">Covering two operating categories: Bus (Looping) and Rapid On-Demand</div>
     </div>
-    <div class="shift-row">
-      <div class="shift-item"><div class="sv" id="disp-shift">55</div><div class="sl">SHIFT</div></div>
-      <div class="shift-item"><div class="sv" id="disp-direct">0</div><div class="sl">DIRECT</div></div>
-      <div class="shift-item"><div class="sv" id="disp-split">0</div><div class="sl">SPLIT</div></div>
-    </div>
-  </div>
-  <div class="editable-card" style="border-top-color:var(--brand-navy);">
-    <div class="editable-label">
-      Spare BC / VC
-    </div>
-    <div class="editable-value" style="font-size:20px;"><span id="disp-spare-bc">10</span> / <span id="disp-spare-vc">12</span></div>
-    <div style="font-size:10px;color:var(--gray-400);margin-top:3px;">BC / VC</div>
-  </div>
-</div>
 
-<!-- HASIL & PENUMPANG -->
-<div class="section-title">Hasil &amp; Penumpang</div>
-<div class="two-col">
-  <div class="editable-card">
-    <div class="editable-label">
-      Hasil (RM)
-      <button class="edit-btn" onclick="toggleEdit('revenue')">✏️</button>
+    <div class="stat-card">
+      <div>
+        <div class="num" id="statBus">13</div>
+        <div class="lbl">Bus (Looping) Routes</div>
+      </div>
+      <span class="tag tag-bus">Route Type</span>
     </div>
-    <div class="editable-value" id="revenue-display">TBA</div>
-    <input class="editable-input" id="revenue-input" type="text" placeholder="Masukkan jumlah..." onblur="saveEdit('revenue')" onkeydown="if(event.key==='Enter')saveEdit('revenue')">
-  </div>
-  <div class="editable-card">
-    <div class="editable-label">
-      Penumpang
-      <button class="edit-btn" onclick="toggleEdit('ridership')">✏️</button>
-    </div>
-    <div class="editable-value" id="ridership-display">TBA</div>
-    <input class="editable-input" id="ridership-input" type="text" placeholder="Masukkan jumlah..." onblur="saveEdit('ridership')" onkeydown="if(event.key==='Enter')saveEdit('ridership')">
-  </div>
-</div>
 
-<!-- ROD & KETIDAKHADIRAN -->
-<div class="section-title">
-  ROD &amp; Ketidakhadiran
-  <button class="edit-all-btn" onclick="openModal('rod')">✏️ Kemaskini</button>
-</div>
-<div class="two-col">
-  <div class="info-card">
-    <div class="info-label">Status ROD</div>
-    <div class="rod-chips">
-      <span class="rod-chip rod-minor">Minor: <span id="disp-rod-minor">9</span></span>
-      <span class="rod-chip rod-rtax">RTAX: <span id="disp-rod-rtax">2</span></span>
-      <span class="rod-chip rod-van">Van ROD: <span id="disp-rod-van">2</span></span>
+    <div class="stat-card">
+      <div>
+        <div class="num" id="statRod">20</div>
+        <div class="lbl">Rapid On-Demand Routes</div>
+      </div>
+      <span class="tag tag-rod">Route Type</span>
     </div>
-    <div style="font-size:10px;color:var(--gray-400);margin-top:6px;">Major ROD: <span id="disp-rod-major">Tiada</span></div>
-  </div>
-  <div class="info-card">
-    <div class="info-label">Ketidakhadiran</div>
-    <div class="abs-grid">
-      <div class="abs-item"><div class="val" id="disp-abs">1</div><div class="lbl">ABS</div></div>
-      <div class="abs-item"><div class="val" id="disp-mc">0</div><div class="lbl">MC</div></div>
-      <div class="abs-item"><div class="val" id="disp-el">0</div><div class="lbl">EL</div></div>
-      <div class="abs-item"><div class="val" id="disp-kho">0</div><div class="lbl">KHO</div></div>
+
+    <div class="stat-card">
+      <div class="los-split">
+        <div>
+          <div class="n" id="statLosWd">84</div>
+          <div class="k">LOS Weekday</div>
+        </div>
+        <div>
+          <div class="n" id="statLosWe">70</div>
+          <div class="k">LOS Weekend</div>
+        </div>
+      </div>
+      <span class="tag tag-los">Total Depot LOS</span>
     </div>
   </div>
-</div>
 
-<!-- DISEDIAKAN OLEH -->
-<div style="padding:8px 16px 2px;text-align:right;">
-  <span style="font-size:10px;color:var(--gray-400);">Disediakan oleh: <strong style="color:var(--brand-navy);">Mohamad Fadhil Ahmad</strong> &nbsp;(10015661)</span>
-</div>
-
-<!-- SENARAI LALUAN -->
-<div class="section-title" style="margin-top:4px;">Senarai Laluan</div>
-<div class="search-wrap">
-  <div class="search-box">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Cari laluan, stesen atau destinasi..." oninput="filterTable()">
+  <div class="fleet-strip">
+    <div class="fleet-card bas">
+      <div class="fleet-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B8151A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 12h18"></path><circle cx="7.5" cy="18" r="1.6"></circle><circle cx="16.5" cy="18" r="1.6"></circle></svg>
+      </div>
+      <div>
+        <div class="fnum">47</div>
+        <div class="flbl">Buses — Total Depot Holding</div>
+      </div>
+    </div>
+    <div class="fleet-card van">
+      <div class="fleet-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#163B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11l4 4v5h-3"></path><path d="M3 8v9h3"></path><path d="M14 8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v2"></path><circle cx="7.5" cy="17.5" r="1.6"></circle><circle cx="16.5" cy="17.5" r="1.6"></circle></svg>
+      </div>
+      <div>
+        <div class="fnum">59</div>
+        <div class="flbl">Vans — Total Depot Holding</div>
+      </div>
+    </div>
+    <div class="fleet-foot">Total depot fleet holding (not broken down by individual route).</div>
   </div>
-  <div class="filter-row">
-    <button class="filter-btn active" onclick="setFilter('SEMUA',this)">Semua (33)</button>
-    <button class="filter-btn" onclick="setFilter('BUS',this)">🚌 Bas (13)</button>
-    <button class="filter-btn" onclick="setFilter('DRT',this)">🚐 Van/DRT (20)</button>
+
+  <div class="section-head">
+    <h2>Route List</h2>
+    <span class="sub">Search and filter to view Origin, Destination, and LOS details for each route</span>
   </div>
-</div>
-<div class="table-wrap" style="margin-top:10px;">
-  <table>
-    <thead>
-      <tr>
-        <th>No</th><th>Laluan</th><th>Stesen LRT</th><th>Destinasi</th>
-        <th>Jenis</th><th>LOS</th><th>Plan</th><th>Aktual</th><th>Status</th>
-      </tr>
-    </thead>
-    <tbody id="tableBody"></tbody>
-  </table>
-  <div class="count-bar" id="countBar"></div>
-</div>
 
-<!-- FOOTER -->
-<div class="footer">
-  <div>Hakmilik Terpelihara. <strong>RapidKL SAL</strong> &copy;2026. <strong>MFA10015661</strong></div>
-  <div class="prepby">Sistem Dashboard Operasi Harian · SAL Sg Buloh · LRT3</div>
-</div>
+  <div class="controls">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" id="searchInput" placeholder="Search by Route No., Origin, or Destination...">
+    </div>
+    <div class="filter-group" id="filterGroup">
+      <button class="chip-btn active" data-filter="all">All Routes</button>
+      <button class="chip-btn bus" data-filter="Bus (Looping)">Bus (Looping)</button>
+      <button class="chip-btn rod" data-filter="Rapid On-Demand (ROD)">Rapid On-Demand</button>
+    </div>
+  </div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
-</div>
+  <div class="result-count" id="resultCount">Showing <b>33</b> of <b>33</b> routes</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="no-col">No.</th>
+          <th>Depot</th>
+          <th>Route No.</th>
+          <th>Origin</th>
+          <th>Destination</th>
+          <th>Route Type</th>
+          <th class="num-col">LOS (WD)</th>
+          <th class="num-col">LOS (WE)</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <p>No routes match your current search or filter.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Route List &amp; LOS Data — SAL Sungai Buloh Depot · Total Fleet Holding: 47 Buses &amp; 59 Vans
+</footer>
 
 <script>
-const allRoutes = [
-  {no:1,route:"T780",lrt:"BU 11",dest:"LRT Kelana Jaya",type:"BUS",los:2,plan:3,actual:3,cover:false},
-  {no:2,route:"T781",lrt:"SS 7",dest:"Kelana Jaya Centre Point",type:"BUS",los:2,plan:2,actual:2,cover:false},
-  {no:3,route:"T775B",lrt:"Glenmarie 2",dest:"Temasya Glenmarie",type:"DRT",los:2,plan:1,actual:1,cover:true},
-  {no:4,route:"T779",lrt:"Kerjaya",dest:"Subang Hitech",type:"BUS",los:3,plan:3,actual:3,cover:false},
-  {no:5,route:"T761B",lrt:"Stadium Shah Alam",dest:"Seksyen 13",type:"DRT",los:2,plan:1,actual:1,cover:true},
-  {no:6,route:"T762",lrt:"Dato Menteri",dest:"Bukit Bandaraya",type:"BUS",los:2,plan:4,actual:4,cover:false},
-  {no:7,route:"T753",lrt:"Dato Menteri",dest:"Seksyen 8",type:"BUS",los:2,plan:2,actual:2,cover:false},
-  {no:8,route:"T754B",lrt:"Dato Menteri",dest:"KTM Shah Alam",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:9,route:"T763B",lrt:"UITM Shah Alam",dest:"Terminal 17",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:10,route:"T764",lrt:"UITM Shah Alam",dest:"Seksyen 24",type:"BUS",los:3,plan:3,actual:3,cover:false},
-  {no:11,route:"T765",lrt:"UITM Shah Alam",dest:"UITM",type:"BUS",los:4,plan:4,actual:4,cover:false},
-  {no:12,route:"T733B",lrt:"Seksyen 7",dest:"Padang Jawa",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:13,route:"T734B",lrt:"Seksyen 7",dest:"U12 Cahaya Alam",type:"DRT",los:2,plan:2,actual:2,cover:false},
-  {no:14,route:"T732B",lrt:"Bandar Baru Klang",dest:"Taman Berkeley",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:15,route:"T729",lrt:"Pasar Klang",dest:"Bandar Bukit Raja",type:"BUS",los:3,plan:3,actual:3,cover:false},
-  {no:16,route:"T728",lrt:"Pasar Klang",dest:"Setia City Mall",type:"BUS",los:4,plan:4,actual:4,cover:false},
-  {no:17,route:"T727B",lrt:"Jalan Meru",dest:"Batu Belah",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:18,route:"T726B",lrt:"Jalan Meru",dest:"Taman Eng Ann",type:"DRT",los:2,plan:1,actual:1,cover:true},
-  {no:19,route:"T725",lrt:"Pasar Jawa",dest:"Kg Sungai Udang",type:"BUS",los:3,plan:3,actual:3,cover:false},
-  {no:20,route:"T724B",lrt:"Pasar Jawa",dest:"Taman Summit",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:21,route:"T723B",lrt:"Pasar Jawa",dest:"Teluk Gadong",type:"DRT",los:2,plan:3,actual:1,cover:false,variance:-2},
-  {no:22,route:"T722",lrt:"Pasar Jawa",dest:"Kg Sungai Kandis",type:"BUS",los:3,plan:3,actual:3,cover:false},
-  {no:23,route:"T721",lrt:"Taman Selatan",dest:"Pandamaran",type:"BUS",los:2,plan:3,actual:3,cover:false},
-  {no:24,route:"T720B",lrt:"Sri Andalas",dest:"Taman Sri Andalas",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:25,route:"T719",lrt:"Klang Jaya",dest:"Taman Kota Pendamar",type:"BUS",los:3,plan:3,actual:3,cover:false},
-  {no:26,route:"T718B",lrt:"Klang Jaya",dest:"Taman Klang Ria",type:"DRT",los:3,plan:1,actual:1,cover:true},
-  {no:27,route:"T717B",lrt:"Bandar Bukit Tinggi",dest:"Bandar Bukit Tinggi",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:28,route:"T714B",lrt:"Bandar Bukit Tinggi",dest:"Taman Botanik",type:"DRT",los:2,plan:1,actual:1,cover:true},
-  {no:29,route:"T711B",lrt:"Bandar Bukit Tinggi",dest:"Bandar Puteri",type:"DRT",los:2,plan:2,actual:1,cover:false,variance:-1},
-  {no:30,route:"T710B",lrt:"Johan Setia",dest:"Taman Pendamar Indah",type:"DRT",los:2,plan:1,actual:1,cover:true},
-  {no:31,route:"T709B",lrt:"Johan Setia",dest:"Tmn Perindustrian Berjaya",type:"DRT",los:3,plan:1,actual:1,cover:true},
-  {no:32,route:"T708B",lrt:"Johan Setia",dest:"Taman Sijangkang Jaya",type:"DRT",los:2,plan:1,actual:1,cover:true},
-  {no:33,route:"T707B",lrt:"Johan Setia",dest:"Bandar Bestari",type:"DRT",los:2,plan:1,actual:1,cover:true},
-];
-let currentFilter='SEMUA';
-function losClass(l){return l===2?'los-2':l===3?'los-3':'los-4';}
-function typeBadge(t){return t==='BUS'?'<span class="badge-bus">BUS</span>':'<span class="badge-drt">DRT</span>';}
-function statusCell(row){
-  if(row.cover)return '<span class="status-warn">⚠️</span><span class="cover-note">cover 1 van</span>';
-  const v=(row.variance||0);
-  if(v===0)return '<span class="status-ok">✅</span>';
-  return '<span class="status-minus">'+v+'</span>';
-}
-function renderTable(data){
-  const tbody=document.getElementById('tableBody');
-  if(!data.length){tbody.innerHTML='<tr><td colspan="9" class="count-bar">Tiada rekod ditemui</td></tr>';document.getElementById('countBar').textContent='';return;}
-  tbody.innerHTML=data.map(r=>'<tr data-type="'+r.type+'"><td>'+r.no+'</td><td class="route-num">'+r.route+'</td><td class="lrt-station">'+r.lrt+'</td><td class="destination">'+r.dest+'</td><td>'+typeBadge(r.type)+'</td><td><span class="los-dot '+losClass(r.los)+'">'+r.los+'</span></td><td style="font-size:11px;color:var(--gray-400)">'+r.plan+'</td><td style="font-size:11px;font-weight:700">'+r.actual+'</td><td style="white-space:nowrap">'+statusCell(r)+'</td></tr>').join('');
-  document.getElementById('countBar').textContent='Menunjukkan '+data.length+' daripada '+allRoutes.length+' laluan';
-}
-function filterTable(){
-  const q=document.getElementById('searchInput').value.toLowerCase();
-  let data=allRoutes;
-  if(currentFilter!=='SEMUA')data=data.filter(r=>r.type===currentFilter);
-  if(q)data=data.filter(r=>r.route.toLowerCase().includes(q)||r.lrt.toLowerCase().includes(q)||r.dest.toLowerCase().includes(q));
-  renderTable(data);
-}
-function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterTable();}
-function toggleEdit(field){
-  const d=document.getElementById(field+'-display'),i=document.getElementById(field+'-input');
-  d.style.display='none';i.style.display='block';i.value=d.textContent==='TBA'?'':d.textContent;i.focus();
-}
-function saveEdit(field){
-  const d=document.getElementById(field+'-display'),i=document.getElementById(field+'-input');
-  d.textContent=i.value.trim()||'TBA';i.style.display='none';d.style.display='block';
-}
-function openModal(type){
-  const overlay=document.getElementById('modalOverlay');
-  const mc=document.getElementById('modalContent');
-  let html='';
-  if(type==='ringkasan'){
-    html='<h3>✏️ Kemaskini Ringkasan Operasi</h3>'+
-    field('Tarikh','m-tarikh',document.getElementById('hdr-tarikh').textContent,'text')+
-    field('AC (Actual)','m-ac',document.getElementById('disp-ac').textContent,'number')+
-    field('PP (Preplan)','m-pp',document.getElementById('disp-pp').textContent,'number')+
-    field('BA (Bus Available)','m-ba',document.getElementById('disp-ba').textContent,'number')+
-    field('Bas AC','m-bas-ac',document.getElementById('disp-bas-ac').textContent,'number')+
-    field('Bas PP','m-bas-pp',document.getElementById('disp-bas-pp').textContent,'number')+
-    field('Bas BA','m-bas-ba',document.getElementById('disp-bas-ba').textContent,'number')+
-    field('Van AC','m-van-ac',document.getElementById('disp-van-ac').textContent,'number')+
-    field('Van PP','m-van-pp',document.getElementById('disp-van-pp').textContent,'number')+
-    field('Van BA','m-van-ba',document.getElementById('disp-van-ba').textContent,'number')+
-    field('Spare BC','m-spare-bc',document.getElementById('disp-spare-bc').textContent,'number')+
-    field('Spare VC','m-spare-vc',document.getElementById('disp-spare-vc').textContent,'number')+
-    actions("saveRingkasan()");
-  } else if(type==='shift'){
-    html='<h3>✏️ Kemaskini Agihan Shift</h3>'+
-    field('Shift','m-shift',document.getElementById('disp-shift').textContent,'number')+
-    field('Direct','m-direct',document.getElementById('disp-direct').textContent,'number')+
-    field('Split','m-split',document.getElementById('disp-split').textContent,'number')+
-    actions("saveShift()");
-  } else if(type==='rod'){
-    html='<h3>✏️ Kemaskini ROD &amp; Ketidakhadiran</h3>'+
-    field('Minor ROD','m-rod-minor',document.getElementById('disp-rod-minor').textContent,'number')+
-    field('RTAX ROD','m-rod-rtax',document.getElementById('disp-rod-rtax').textContent,'number')+
-    field('Van ROD','m-rod-van',document.getElementById('disp-rod-van').textContent,'number')+
-    field('Major ROD','m-rod-major',document.getElementById('disp-rod-major').textContent,'text')+
-    field('ABS','m-abs',document.getElementById('disp-abs').textContent,'number')+
-    field('MC','m-mc',document.getElementById('disp-mc').textContent,'number')+
-    field('EL','m-el',document.getElementById('disp-el').textContent,'number')+
-    field('KHO','m-kho',document.getElementById('disp-kho').textContent,'number')+
-    actions("saveRod()");
+  const ROUTES = [{"no": 1, "depot": "(SAL) Sungai Buloh", "route": "T719", "origin": "LRT KLANG JAYA", "dest": "TAMAN KOTA PENDAMAR", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 2, "depot": "(SAL) Sungai Buloh", "route": "T721", "origin": "LRT TAMAN SELATAN", "dest": "PANDAMARAN", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 3, "depot": "(SAL) Sungai Buloh", "route": "T722", "origin": "LRT JAMBATAN KOTA", "dest": "KAMPUNG SUNGAI KANDIS", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 4, "depot": "(SAL) Sungai Buloh", "route": "T725", "origin": "LRT JAMBATAN KOTA", "dest": "KAMPUNG SUNGAI UDANG", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 5, "depot": "(SAL) Sungai Buloh", "route": "T728", "origin": "LRT PASAR KLANG", "dest": "SETIA CITY MALL", "type": "Bus (Looping)", "wd": 4, "we": 3}, {"no": 6, "depot": "(SAL) Sungai Buloh", "route": "T729", "origin": "LRT PASAR KLANG", "dest": "BANDAR BUKIT RAJA", "type": "Bus (Looping)", "wd": 3, "we": 3}, {"no": 7, "depot": "(SAL) Sungai Buloh", "route": "T753", "origin": "LRT DATO MENTERI", "dest": "SEKSYEN 8 SHAH ALAM", "type": "Bus (Looping)", "wd": 2, "we": 2}, {"no": 8, "depot": "(SAL) Sungai Buloh", "route": "T762", "origin": "LRT DATO MENTERI", "dest": "BUKIT BANDARAYA", "type": "Bus (Looping)", "wd": 4, "we": 3}, {"no": 9, "depot": "(SAL) Sungai Buloh", "route": "T764", "origin": "LRT UITM SHAH ALAM", "dest": "SEKSYEN 24", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 10, "depot": "(SAL) Sungai Buloh", "route": "T765", "origin": "LRT SEKSYEN 7", "dest": "UITM", "type": "Bus (Looping)", "wd": 4, "we": 3}, {"no": 11, "depot": "(SAL) Sungai Buloh", "route": "T779", "origin": "LRT KERJAYA", "dest": "SUBANG HITECH", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 12, "depot": "(SAL) Sungai Buloh", "route": "T780", "origin": "LRT BU 11", "dest": "LRT KELANA JAYA", "type": "Bus (Looping)", "wd": 3, "we": 2}, {"no": 13, "depot": "(SAL) Sungai Buloh", "route": "T781", "origin": "LRT KELANA JAYA", "dest": "LRT SUBANG", "type": "Bus (Looping)", "wd": 2, "we": 2}, {"no": 14, "depot": "(SAL) Sungai Buloh", "route": "T707B", "origin": "LRT JOHAN SETIA", "dest": "BANDAR BESTARI", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 15, "depot": "(SAL) Sungai Buloh", "route": "T708B", "origin": "LRT JOHAN SETIA", "dest": "TELOK PANGLIMA GARANG", "type": "Rapid On-Demand (ROD)", "wd": 3, "we": 2}, {"no": 16, "depot": "(SAL) Sungai Buloh", "route": "T709B", "origin": "LRT JOHAN SETIA", "dest": "RIMBAYU", "type": "Rapid On-Demand (ROD)", "wd": 3, "we": 2}, {"no": 17, "depot": "(SAL) Sungai Buloh", "route": "T710B", "origin": "LRT JOHAN SETIA", "dest": "TAMAN PENDAMAR INDAH", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 18, "depot": "(SAL) Sungai Buloh", "route": "T711B", "origin": "LRT BANDAR BUKIT TINGGI", "dest": "BANDAR PUTERI", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 19, "depot": "(SAL) Sungai Buloh", "route": "T714B", "origin": "LRT BANDAR BUKIT TINGGI", "dest": "BANDAR BOTANIK", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 20, "depot": "(SAL) Sungai Buloh", "route": "T717B", "origin": "LRT BANDAR BUKIT TINGGI", "dest": "BANDAR BUKIT TINGGI", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 21, "depot": "(SAL) Sungai Buloh", "route": "T718B", "origin": "LRT KLANG JAYA", "dest": "TAMAN KLANG RIA", "type": "Rapid On-Demand (ROD)", "wd": 3, "we": 2}, {"no": 22, "depot": "(SAL) Sungai Buloh", "route": "T720B", "origin": "LRT SRI ANDALAS", "dest": "TAMAN SRI ANDALAS", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 23, "depot": "(SAL) Sungai Buloh", "route": "T723B", "origin": "LRT JAMBATAN KOTA", "dest": "KTM TELUK GADONG", "type": "Rapid On-Demand (ROD)", "wd": 3, "we": 2}, {"no": 24, "depot": "(SAL) Sungai Buloh", "route": "T724B", "origin": "LRT JAMBATAN KOTA", "dest": "TAMAN SUMMIT", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 25, "depot": "(SAL) Sungai Buloh", "route": "T726B", "origin": "LRT JALAN MERU", "dest": "TAMAN ENG ANN", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 26, "depot": "(SAL) Sungai Buloh", "route": "T727B", "origin": "LRT JALAN MERU", "dest": "BATU BELAH", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 27, "depot": "(SAL) Sungai Buloh", "route": "T732B", "origin": "LRT BANDAR BARU KLANG", "dest": "TAMAN BERKELEY", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 28, "depot": "(SAL) Sungai Buloh", "route": "T733B", "origin": "LRT SEKSYEN 7", "dest": "SEKSYEN 7", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 29, "depot": "(SAL) Sungai Buloh", "route": "T734B", "origin": "LRT SEKSYEN 7", "dest": "U12 CAHAYA ALAM", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 30, "depot": "(SAL) Sungai Buloh", "route": "T754B", "origin": "LRT DATO MENTERI", "dest": "KTM SEKSYEN 19", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 31, "depot": "(SAL) Sungai Buloh", "route": "T761B", "origin": "LRT STADIUM SHAH ALAM", "dest": "SEKSYEN 13", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 32, "depot": "(SAL) Sungai Buloh", "route": "T763B", "origin": "LRT UITM SHAH ALAM", "dest": "TERMINAL 17", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}, {"no": 33, "depot": "(SAL) Sungai Buloh", "route": "T775B", "origin": "LRT GLENMARIE 2", "dest": "TEMASYA GLENMARIE", "type": "Rapid On-Demand (ROD)", "wd": 2, "we": 2}];
+
+  const tableBody = document.getElementById('tableBody');
+  const searchInput = document.getElementById('searchInput');
+  const filterGroup = document.getElementById('filterGroup');
+  const resultCount = document.getElementById('resultCount');
+  const emptyState = document.getElementById('emptyState');
+
+  let activeFilter = 'all';
+  let query = '';
+
+  function typeInfo(type){
+    if(type === 'Bus (Looping)') return {cls:'bus'};
+    return {cls:'rod'};
   }
-  mc.innerHTML=html;
-  overlay.classList.add('open');
-}
-function field(label,id,val,type){return '<div class="modal-field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" value="'+val+'"></div>';}
-function actions(saveFn){return '<div class="modal-actions"><button class="btn-save" onclick="'+saveFn+'">Simpan</button><button class="btn-cancel" onclick="closeModal()">Batal</button></div>';}
-function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
-function g(id){return document.getElementById(id);}
-function set(id,val){const el=g(id);if(el)el.textContent=val;}
-function saveRingkasan(){
-  const tarikh=g('m-tarikh').value.trim();
-  const ac=g('m-ac').value.trim(),pp=g('m-pp').value.trim(),ba=g('m-ba').value.trim();
-  const bac=g('m-bas-ac').value.trim(),bpp=g('m-bas-pp').value.trim(),bba=g('m-bas-ba').value.trim();
-  const vac=g('m-van-ac').value.trim(),vpp=g('m-van-pp').value.trim(),vba=g('m-van-ba').value.trim();
-  const sbc=g('m-spare-bc').value.trim(),svc=g('m-spare-vc').value.trim();
-  if(tarikh)g('hdr-tarikh').textContent=tarikh;
-  set('disp-ac',ac);set('disp-pp',pp);set('disp-ba',ba);
-  set('disp-ops',ac);
-  set('disp-bas-ac',bac);set('disp-bas-ac2',bac);set('disp-bas-pp',bpp);set('disp-bas-ba',bba);set('disp-bas-ba2',bba);
-  set('disp-van-ac',vac);set('disp-van-ac2',vac);set('disp-van-pp',vpp);set('disp-van-ba',vba);set('disp-van-ba2',vba);
-  set('disp-spare-bc',sbc);set('disp-spare-vc',svc);
-  closeModal();
-}
-function saveShift(){
-  const s=g('m-shift').value.trim(),d=g('m-direct').value.trim(),sp=g('m-split').value.trim();
-  set('disp-shift',s);set('disp-direct',d);set('disp-split',sp);
-  g('hdr-shift').textContent=s+'/'+d+'/'+sp;
-  closeModal();
-}
-function saveRod(){
-  set('disp-rod-minor',g('m-rod-minor').value.trim());
-  set('disp-rod-rtax',g('m-rod-rtax').value.trim());
-  set('disp-rod-van',g('m-rod-van').value.trim());
-  set('disp-rod-major',g('m-rod-major').value.trim()||'Tiada');
-  set('disp-abs',g('m-abs').value.trim());
-  set('disp-mc',g('m-mc').value.trim());
-  set('disp-el',g('m-el').value.trim());
-  set('disp-kho',g('m-kho').value.trim());
-  closeModal();
-}
-document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
-renderTable(allRoutes);
+
+  function render(){
+    const q = query.trim().toLowerCase();
+    const filtered = ROUTES
+      .filter(r=>{
+        const matchesFilter = activeFilter === 'all' || r.type === activeFilter;
+        const matchesQuery = !q ||
+          r.route.toLowerCase().includes(q) ||
+          r.origin.toLowerCase().includes(q) ||
+          r.dest.toLowerCase().includes(q);
+        return matchesFilter && matchesQuery;
+      })
+      .sort((a,b)=> a.no - b.no);
+
+    tableBody.innerHTML = '';
+
+    if(filtered.length === 0){
+      emptyState.style.display = 'block';
+    } else {
+      emptyState.style.display = 'none';
+      filtered.forEach(r=>{
+        const info = typeInfo(r.type);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="no-col" data-label="No.">${r.no}</td>
+          <td data-label="Depot">${r.depot}</td>
+          <td data-label="Route No."><span class="route-badge ${info.cls}">${r.route}</span></td>
+          <td data-label="Origin">${r.origin}</td>
+          <td data-label="Destination">${r.dest}</td>
+          <td data-label="Route Type"><span class="type-pill ${info.cls}">${r.type}</span></td>
+          <td class="num-col los-cell" data-label="LOS (WD)">${r.wd}</td>
+          <td class="num-col los-cell" data-label="LOS (WE)">${r.we}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    resultCount.innerHTML = `Showing <b>${filtered.length}</b> of <b>${ROUTES.length}</b> routes`;
+  }
+
+  searchInput.addEventListener('input', (e)=>{
+    query = e.target.value;
+    render();
+  });
+
+  filterGroup.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.chip-btn');
+    if(!btn) return;
+    filterGroup.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+
+  render();
 </script>
+
 </body>
 </html>
